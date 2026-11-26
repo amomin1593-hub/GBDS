@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1a1d24;
+  --color-ink-soft: #3a404c;
+  --color-muted: #5b6270;
+  --color-line: #dde1e8;
+  --color-wash: #f2f4f7;
+  --color-paper: #fbfbfc;
+  --color-blood: #b3122e;
+  --color-blood-deep: #6e0a1a;
+  --color-blood-wash: #fbecee;
+  --color-plasma: #f2c14e;
+  --color-plasma-wash: #fdf4dc;
+  --color-ok: #1f7a5a;
+  --color-ok-wash: #e4f3ec;
+  --color-info: #2d5b9a;
+  --color-info-wash: #e7eef8;
+}
+
+@layer base {
+  html { color: var(--color-ink); background: var(--color-paper); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; }
+  ::selection { background: var(--color-blood); color: white; }
+  :focus-visible { outline: 2px solid var(--color-blood); outline-offset: 2px; }
+  input, select, textarea, button { font: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* Condensed display type, the way blood-bag labels set the group. */
+  .type-label { font-stretch: 72%; font-weight: 800; letter-spacing: -0.01em; line-height: 0.92; }
+  .type-display { font-stretch: 85%; font-weight: 750; letter-spacing: -0.02em; line-height: 1.02; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.5rem; padding: 0 1rem; border-radius: 6px; font-weight: 600; font-size: 14px;
+    border: 1px solid transparent; white-space: nowrap; cursor: pointer;
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--color-blood); color: white; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-blood-deep); }
+  .btn-dark { background: var(--color-ink); color: white; }
+  .btn-dark:hover:not(:disabled) { background: var(--color-ink-soft); }
+  .btn-outline { background: white; color: var(--color-ink); border-color: var(--color-line); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--color-ink); }
+  .btn-ghost { background: transparent; color: var(--color-ink-soft); }
+  .btn-ghost:hover:not(:disabled) { background: var(--color-wash); color: var(--color-ink); }
+  .btn-sm { height: 2rem; padding: 0 0.7rem; font-size: 13px; }
+  .btn-lg { height: 3rem; padding: 0 1.4rem; font-size: 15px; }
+
+  .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--color-ink-soft); margin-bottom: 0.3rem; }
+  .field-hint { font-size: 12.5px; color: var(--color-muted); margin-top: 0.3rem; }
+  .input {
+    width: 100%; height: 2.5rem; padding: 0 0.75rem; border-radius: 6px; background: white;
+    border: 1px solid var(--color-line); color: var(--color-ink);
+  }
+  textarea.input { height: auto; min-height: 5.5rem; padding: 0.6rem 0.75rem; resize: vertical; }
+  select.input { padding-right: 2rem; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235b6270' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.75rem center; }
+  .input:hover { border-color: #c3c9d3; }
+  .input:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgba(26, 29, 36, 0.08); }
+  .input[aria-invalid="true"] { border-color: var(--color-blood); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3rem; height: 1.4rem; padding: 0 0.5rem;
+    border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    background: var(--color-wash); color: var(--color-ink-soft);
+  }
+  .badge-red { background: var(--color-blood-wash); color: var(--color-blood-deep); }
+  .badge-amber { background: var(--color-plasma-wash); color: #7a5300; }
+  .badge-green { background: var(--color-ok-wash); color: var(--color-ok); }
+  .badge-blue { background: var(--color-info-wash); color: var(--color-info); }
+  .badge-dark { background: var(--color-ink); color: white; }
+
+  /* Blood group chip: a small label block, used wherever a group appears in tables. */
+  .group-chip {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 1.6rem;
+    padding: 0 0.35rem; border: 1.5px solid var(--color-blood); color: var(--color-blood); border-radius: 3px;
+    font-stretch: 75%; font-weight: 800; font-size: 14px; letter-spacing: 0.01em; background: white;
+  }
+
+  .panel { background: white; border: 1px solid var(--color-line); border-radius: 8px; }
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table th { text-align: left; font-weight: 600; font-size: 12.5px; color: var(--color-muted);
+    padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; background: var(--color-paper); }
+  .table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #eceef2; vertical-align: middle; }
+  .table tbody tr:hover td { background: #fafbfc; }
+  .table tbody tr:last-child td { border-bottom: 0; }
+
+  .prose-plain p + p { margin-top: 0.75rem; }
+}
+
+@layer components {
+  .home-hero {
+    background: radial-gradient(ellipse at 90% 15%, #f3d4d9, transparent 58%), linear-gradient(125deg, #fffafa, #f9ebed);
+  }
+}
