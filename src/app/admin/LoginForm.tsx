@@ -40,7 +40,7 @@ export function LoginForm({ next = "/dashboard" }: { next?: string }) {
           email, password, options: { emailRedirectTo: `${callback}?next=/dashboard` },
         });
         if (error) throw error;
-        setNotice(`We sent a confirmation link to ${email}. Open it to finish setting up your account.`);
+        setNotice(`We sent a confirmation link to ${email}. Open it, then sign in here. Check your spam folder if it doesn't arrive within a few minutes.`);
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${callback}?next=/account/password`,
@@ -53,6 +53,13 @@ export function LoginForm({ next = "/dashboard" }: { next?: string }) {
       setError(
         msg.includes("Invalid login credentials") ? "That email and password don't match. Check both, or reset your password."
           : msg.includes("Email not confirmed") ? "Confirm your email first: open the link we sent when you created the account."
+          : /not authorized|not_authorized/i.test(msg)
+            ? "The portal can't send emails to this address yet. Ask the portal owner to finish the email setup in Supabase."
+          : /rate limit|too many|over_email_send_rate_limit/i.test(msg)
+            ? "Too many emails were sent in the last hour. Wait a while, then try again."
+          : /Error sending confirmation email|sending.*email/i.test(msg)
+            ? "The confirmation email couldn't be sent. Ask the portal owner to check the email settings in Supabase."
+          : /User already registered/i.test(msg) ? "This email already has an account. Sign in, or use Forgot password."
           : msg,
       );
     } finally {

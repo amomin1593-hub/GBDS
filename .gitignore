@@ -10,3 +10,5 @@ backups/
 __pycache__/
 .DS_Store
 .netlify/
+.github/
+.github/

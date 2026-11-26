@@ -22,7 +22,7 @@ export async function middleware(request: NextRequest) {
 
   if (!user && request.nextUrl.pathname.startsWith("/dashboard")) {
     const login = request.nextUrl.clone();
-    login.pathname = "/login";
+    login.pathname = "/admin";
     login.search = `?next=${encodeURIComponent(request.nextUrl.pathname)}`;
     return NextResponse.redirect(login);
   }
@@ -30,5 +30,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/account/:path*"],
+  matcher: ["/dashboard/:path*", "/admin", "/account/:path*"],
 };

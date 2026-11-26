@@ -19,8 +19,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <main className="flex min-h-dvh flex-col items-center justify-center gap-8 bg-wash px-5 py-12">
       <Logo />
       {error && (
-        <p role="alert" className="max-w-md rounded-md bg-blood-wash px-4 py-3 text-sm text-blood-deep">
-          That link has expired or was already used. Sign in, or request a new link.
+        <p role="alert" className={`max-w-md rounded-md px-4 py-3 text-sm ${error === "other-device" ? "bg-ok-wash text-ok" : "bg-blood-wash text-blood-deep"}`}>
+          {error === "other-device"
+            ? "Your email is confirmed. Sign in below with your email and password."
+            : error === "expired"
+              ? "That link has expired. Sign in if you've already confirmed your email, or use Forgot password to get a new link."
+              : "That link didn't work, or it was already used. Try signing in. If your email isn't confirmed yet, create the account again to get a new link."}
         </p>
       )}
       {isConfigured ? (

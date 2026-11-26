@@ -8,10 +8,10 @@ import { Logo } from "@/components/site/Logo";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  if (!isConfigured) redirect("/login");
+  if (!isConfigured) redirect("/admin");
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?next=/dashboard");
+  if (!user) redirect("/admin?next=/dashboard");
 
   const { data: rows, error: profileError } = await supabase.rpc("approved_portal_profile");
   const profile = (rows as (Profile & { member_status: string })[] | null)?.[0];

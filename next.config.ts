@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: "5mb" } },
+  // The team sign-in page lives at /admin. Old and mistyped addresses lead there too.
+  async redirects() {
+    return [
+      { source: "/login", destination: "/admin", permanent: true },
+      { source: "/dashboard/login", destination: "/admin", permanent: true },
+      { source: "/signup", destination: "/admin", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

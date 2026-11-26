@@ -32,7 +32,7 @@ export function SiteFooter() {
           <p className="font-semibold text-white">Give</p>
           <ul className="mt-3 space-y-2">
             <li><Link href="/donate" className="hover:text-white">Join the donor list</Link></li>
-            <li><Link href="/login" className="hover:text-white">Team sign in</Link></li>
+            <li><Link href="/admin" className="hover:text-white">Team sign in</Link></li>
           </ul>
         </div>
       </div>
