@@ -95,11 +95,11 @@ export function LoginForm({ next = "/dashboard" }: { next?: string }) {
       </form>
       <div className="mt-6 flex flex-wrap justify-between gap-2 border-t border-line pt-4 text-sm">
         {mode !== "signin" ? (
-          <button className="text-ink-soft underline-offset-2 hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
+          <button className="py-2 text-ink-soft underline-offset-2 hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
         ) : (
           <>
-            <button className="text-ink-soft underline-offset-2 hover:underline" onClick={() => setMode("signup")}>First time? Create an account</button>
-            <button className="text-ink-soft underline-offset-2 hover:underline" onClick={() => setMode("reset")}>Forgot password</button>
+            <button className="py-2 text-ink-soft underline-offset-2 hover:underline" onClick={() => setMode("signup")}>First time? Create an account</button>
+            <button className="py-2 text-ink-soft underline-offset-2 hover:underline" onClick={() => setMode("reset")}>Forgot password</button>
           </>
         )}
       </div>

@@ -104,3 +104,15 @@
     background: radial-gradient(ellipse at 90% 15%, #f3d4d9, transparent 58%), linear-gradient(125deg, #fffafa, #f9ebed);
   }
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 639px) {
+  /* 16px stops iPhones zooming in whenever a field is tapped. */
+  .input, input, select, textarea { font-size: 16px; }
+  .input { height: 2.75rem; }
+  .btn { min-height: 2.75rem; }
+  .btn-sm { min-height: 2.25rem; }
+  /* Wide detail tables scroll sideways instead of squeezing their columns. */
+  .overflow-x-auto > .table { min-width: 620px; }
+  dialog { max-width: calc(100vw - 1rem); }
+}

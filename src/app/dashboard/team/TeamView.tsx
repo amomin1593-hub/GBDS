@@ -34,7 +34,7 @@ export function TeamView({ rows }: { rows: Member[] }) {
       render: (m) => <span><span className="font-semibold">{m.full_name}</span>{m.member_id === profile.member_id && <span className="ml-2 text-xs text-muted">(you)</span>}<span className="block text-xs text-muted">{m.roll_number ?? m.member_type}</span></span> },
     { key: "designation", header: "Designation", render: (m) => <span>{m.designation}<span className="block text-xs text-muted">{m.department}</span></span> },
     { key: "contact_number", header: "Mobile", value: (m) => formatPhone(m.contact_number),
-      render: (m) => <a href={`tel:${m.contact_number}`} className="tabular hover:underline">{formatPhone(m.contact_number)}</a> },
+      render: (m) => <a href={`tel:${m.contact_number}`} className="tabular inline-block py-1 hover:underline">{formatPhone(m.contact_number)}</a> },
     { key: "academic_session", header: "Session", className: "tabular" },
     { key: "joining_date", header: "Joined", render: (m) => formatDate(m.joining_date) },
     { key: "member_status", header: "Status", render: (m) => <StatusBadge value={m.member_status} /> },

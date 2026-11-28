@@ -131,6 +131,17 @@ export function DataTable<T>({
         {anyFilter && (
           <button className="btn btn-ghost btn-sm" onClick={() => { setQ(""); setActive({}); }}>Clear</button>
         )}
+        <label className="md:hidden">
+          <span className="sr-only">Sort by</span>
+          <select className="input w-auto min-w-[9rem]" value={sort ? `${sort.key}:${sort.dir}` : ""}
+            onChange={(e) => { const [key, dir] = e.target.value.split(":"); setSort(key ? { key, dir: dir as "asc" | "desc" } : null); }}>
+            <option value="">Sort: default</option>
+            {shown.filter((c) => c.sortable !== false && c.header).flatMap((c) => [
+              <option key={`${c.key}:asc`} value={`${c.key}:asc`}>{c.header} (A to Z, low to high)</option>,
+              <option key={`${c.key}:desc`} value={`${c.key}:desc`}>{c.header} (Z to A, high to low)</option>,
+            ])}
+          </select>
+        </label>
         <div className="ml-auto flex items-center gap-2">
           {exportName && (
             <button className="btn btn-outline" onClick={exportCsv} disabled={!filtered.length}
@@ -145,7 +156,43 @@ export function DataTable<T>({
       {rows.length === 0 ? (
         <div className="px-6 py-14 text-center text-sm text-muted">{empty ?? "Nothing here yet."}</div>
       ) : (
-        <div className="overflow-x-auto">
+        <>
+        {/* Phones: one card per record, so nothing is cut off or squeezed. */}
+        <ul className="divide-y divide-line md:hidden">
+          {visible.map((r) => {
+            const href = rowHref?.(r);
+            const clickable = Boolean(href || onRowClick);
+            const [first, second, ...rest] = shown;
+            const cell = (c: Column<T>) => (c.render ? c.render(r) : String(cellValue(r, c) ?? "—"));
+            return (
+              <li key={rowKey(r)}
+                className={`px-4 py-3.5 ${clickable ? "cursor-pointer active:bg-paper" : ""}`}
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest("a,button,select,input,label")) return;
+                  if (href) router.push(href); else onRowClick?.(r);
+                }}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 text-[15px] font-semibold">{first && cell(first)}</div>
+                  {second && <div className="shrink-0 text-right text-sm">{cell(second)}</div>}
+                </div>
+                {rest.length > 0 && (
+                  <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5">
+                    {rest.map((c) => c.header ? (
+                      <div key={c.key} className="min-w-0">
+                        <dt className="text-[11.5px] font-medium text-muted">{c.header}</dt>
+                        <dd className="mt-0.5 break-words text-[13.5px]">{cell(c)}</dd>
+                      </div>
+                    ) : (
+                      <div key={c.key} className="col-span-2">{cell(c)}</div>
+                    ))}
+                  </dl>
+                )}
+              </li>
+            );
+          })}
+          {visible.length === 0 && <li className="px-4 py-10 text-center text-sm text-muted">No records match these filters.</li>}
+        </ul>
+        <div className="hidden overflow-x-auto md:block">
           <table className="table">
             <thead>
               <tr>
@@ -191,6 +238,7 @@ export function DataTable<T>({
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {rows.length > 0 && (

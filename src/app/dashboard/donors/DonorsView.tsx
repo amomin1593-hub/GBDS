@@ -36,7 +36,7 @@ export function DonorsView({ rows }: { rows: Donor[] }) {
       render: (d) => <span><span className="font-semibold">{d.full_name}</span>{d.roll_number && <span className="block text-xs text-muted">{d.roll_number}</span>}</span> },
     { key: "blood_group", header: "Group", render: (d) => <GroupChip group={d.blood_group} />, value: (d) => bg(d.blood_group) },
     { key: "contact_number", header: "Mobile", value: (d) => formatPhone(d.contact_number),
-      render: (d) => <a className="tabular hover:underline" href={`tel:${d.contact_number}`}>{formatPhone(d.contact_number)}</a> },
+      render: (d) => <a className="tabular inline-block py-1 hover:underline" href={`tel:${d.contact_number}`}>{formatPhone(d.contact_number)}</a> },
     { key: "department", header: "Department",
       render: (d) => <span className="text-ink-soft">{d.department ?? "—"}{d.semester ? <span className="block text-xs text-muted">Semester {d.semester}</span> : null}</span> },
     { key: "availability_status", header: "Availability", render: (d) => <StatusBadge value={d.availability_status} /> },

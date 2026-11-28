@@ -2,7 +2,11 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, MapPin } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import Image from "next/image";
 import { DonorBoard } from "@/components/site/DonorBoard";
+import { CampGallery } from "@/components/site/CampGallery";
+import { DonateBand } from "@/components/site/DonateBand";
+import campHim from "@/assets/camp/camp-donor-him.webp";
 import { TrackForm } from "@/components/site/TrackForm";
 import { getPublicStats } from "@/lib/supabase/public";
 import { getHomepageHero } from "@/lib/homepage";
@@ -27,6 +31,7 @@ const eligibility = [
 export default async function HomePage() {
   const [stats, hero] = await Promise.all([getPublicStats(), getHomepageHero()]);
   const helpline = process.env.NEXT_PUBLIC_HELPLINE;
+  const ready = stats ? stats.groups.reduce((n, g) => n + g.ready, 0) : null;
 
   return (
     <>
@@ -46,7 +51,7 @@ export default async function HomePage() {
                 <Link href="/request" className="btn btn-primary btn-lg">Request blood <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                 <Link href="/donate" className="btn btn-outline btn-lg">Register as a donor</Link>
               </div>
-              <Link href="/track" className="mt-5 inline-block text-sm font-semibold text-blood-deep underline underline-offset-4">Track an existing request</Link>
+              <Link href="/track" className="mt-4 inline-block py-1.5 text-sm font-semibold text-blood-deep underline underline-offset-4">Track an existing request</Link>
             {helpline && (
               <p className="mt-5 text-sm text-muted">
                 In an emergency, also call{" "}
@@ -58,11 +63,21 @@ export default async function HomePage() {
             )}
             </div>
             <figure className="relative overflow-hidden rounded-[24px] bg-[#ead7d7] shadow-[0_16px_55px_#64102024]">
-              <img src={hero.src} alt={hero.alt} fetchPriority="high"
-                className="aspect-[1.65] w-full object-cover sm:aspect-[1.9] lg:aspect-[1.35]" />
-              {!hero.custom && (
-                <figcaption className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink">
-                  <MapPin className="h-3.5 w-3.5 text-blood" aria-hidden="true" /> GIFT University main campus
+              {hero.custom ? (
+                <img src={hero.src} alt={hero.alt} fetchPriority="high"
+                  className="aspect-[1.65] w-full object-cover sm:aspect-[1.9] lg:aspect-[1.35]" />
+              ) : (
+                <Image src={campHim} alt="A GIFT University student donating blood at a GBDS camp" priority placeholder="blur"
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="aspect-[1.65] w-full object-cover object-[30%_center] sm:aspect-[1.9] lg:aspect-[1.35]" />
+              )}
+              {ready !== null && (
+                <figcaption className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm sm:text-[13px]">
+                  <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ok" />
+                  </span>
+                  <span className="tabular">{ready}</span> donors ready right now
                 </figcaption>
               )}
             </figure>
@@ -92,12 +107,14 @@ export default async function HomePage() {
           <DonorBoard stats={stats} />
         </section>
 
-        <section className="border-y border-line bg-white">
+        <CampGallery stats={stats} />
+
+        <section className="border-y border-line bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16">
             <h2 className="type-display text-[30px]">What happens after you request blood</h2>
             <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((s, i) => (
-                <li key={s.title} className="rounded-2xl border border-line bg-paper p-5">
+                <li key={s.title} className="rounded-2xl border border-line bg-white p-5">
                   <span className="tabular text-sm font-semibold text-blood">Step {i + 1}</span>
                   <h3 className="mt-1 text-[17px] font-semibold">{s.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.body}</p>
@@ -165,8 +182,9 @@ export default async function HomePage() {
             </ul>
           </section>
         )}
+        <div className="mt-16"><DonateBand stats={stats} /></div>
       </main>
-      <SiteFooter />
+      <SiteFooter flush />
     </>
   );
 }
