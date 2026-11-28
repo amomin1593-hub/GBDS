@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Clock, HeartPulse, RefreshCw } from "lucide-react";
 import campWide from "@/assets/camp/camp-wide.webp";
-import campus from "@/assets/camp/gift-campus.webp";
+import campCampus from "@/assets/camp/camp-campus.webp";
 import type { PublicStats } from "@/lib/supabase/public";
 
 /** Photo section with live register numbers and plain donation facts. */
@@ -44,7 +44,7 @@ export function CampGallery({ stats }: { stats: PublicStats | null }) {
 
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-1">
             <figure className="overflow-hidden rounded-2xl bg-wash">
-              <Image src={campus} alt="GIFT University main campus in Gujranwala, where GBDS camps are held"
+              <Image src={campCampus} alt="The GBDS registration desk and donation tent on the GIFT University lawn"
                 placeholder="blur" sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 100vw" className="aspect-[16/9] w-full object-cover" />
             </figure>
             <ul className="grid content-start gap-3 rounded-2xl bg-paper p-4 sm:p-5">

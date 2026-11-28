@@ -6,7 +6,7 @@ import Image from "next/image";
 import { DonorBoard } from "@/components/site/DonorBoard";
 import { CampGallery } from "@/components/site/CampGallery";
 import { DonateBand } from "@/components/site/DonateBand";
-import campHim from "@/assets/camp/camp-donor-him.webp";
+import campusPhoto from "@/assets/camp/gift-campus.webp";
 import { TrackForm } from "@/components/site/TrackForm";
 import { getPublicStats } from "@/lib/supabase/public";
 import { getHomepageHero } from "@/lib/homepage";
@@ -67,9 +67,9 @@ export default async function HomePage() {
                 <img src={hero.src} alt={hero.alt} fetchPriority="high"
                   className="aspect-[1.65] w-full object-cover sm:aspect-[1.9] lg:aspect-[1.35]" />
               ) : (
-                <Image src={campHim} alt="A GIFT University student donating blood at a GBDS camp" priority placeholder="blur"
+                <Image src={campusPhoto} alt="GIFT University main campus and gardens in Gujranwala" priority placeholder="blur"
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className="aspect-[1.65] w-full object-cover object-[30%_center] sm:aspect-[1.9] lg:aspect-[1.35]" />
+                  className="aspect-[1.65] w-full object-cover sm:aspect-[1.9] lg:aspect-[1.35]" />
               )}
               {ready !== null && (
                 <figcaption className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm sm:text-[13px]">
