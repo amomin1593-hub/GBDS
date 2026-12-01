@@ -21,7 +21,7 @@ const nav = [
   { href: "/dashboard/team", label: "Executive team", icon: Users },
   { href: "/dashboard/import", label: "Import from Excel", icon: FileSpreadsheet, editorsOnly: true },
   { href: "/dashboard/access-requests", label: "Access requests", icon: ShieldCheck, adminsOnly: true },
-  { href: "/dashboard/homepage", label: "Homepage image", icon: ImageIcon, adminsOnly: true },
+  { href: "/dashboard/homepage", label: "Homepage", icon: ImageIcon, adminsOnly: true },
 ];
 
 export function Sidebar({ openRequests }: { openRequests: number }) {

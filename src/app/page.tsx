@@ -9,7 +9,8 @@ import { DonateBand } from "@/components/site/DonateBand";
 import campusPhoto from "@/assets/camp/gift-campus.webp";
 import { TrackForm } from "@/components/site/TrackForm";
 import { getPublicStats } from "@/lib/supabase/public";
-import { getHomepageHero } from "@/lib/homepage";
+import { getHomepageHero, getHomepageText, getTeamCards } from "@/lib/homepage";
+import { TeamSection } from "@/components/site/TeamSection";
 import { formatDate, formatTime } from "@/lib/format";
 
 export const revalidate = 60;
@@ -29,7 +30,7 @@ const eligibility = [
 ];
 
 export default async function HomePage() {
-  const [stats, hero] = await Promise.all([getPublicStats(), getHomepageHero()]);
+  const [stats, hero, text, team] = await Promise.all([getPublicStats(), getHomepageHero(), getHomepageText(), getTeamCards()]);
   const helpline = process.env.NEXT_PUBLIC_HELPLINE;
   const ready = stats ? stats.groups.reduce((n, g) => n + g.ready, 0) : null;
 
@@ -37,50 +38,48 @@ export default async function HomePage() {
     <>
       <SiteHeader />
       <main>
-        <section aria-labelledby="home-title" className="home-hero overflow-hidden border-b border-[#eddbdd]">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:gap-10 sm:py-14 lg:grid-cols-[1.03fr_1fr] lg:items-center lg:py-19">
-            <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-blood-deep">GIFT University · Gujranwala</p>
-              <h1 id="home-title" className="type-display max-w-[13ch] text-[clamp(2.7rem,6.1vw,4.75rem)] tracking-[-0.045em]">
-                When someone needs blood, <span className="text-blood">GIFT gives.</span>
-              </h1>
-              <p className="mt-5 max-w-[31rem] text-[17px] leading-relaxed text-ink-soft">
-                Request blood for a patient, register as a donor, or track a request with the GIFT Blood Donors Society.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/request" className="btn btn-primary btn-lg">Request blood <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                <Link href="/donate" className="btn btn-outline btn-lg">Register as a donor</Link>
-              </div>
-              <Link href="/track" className="mt-4 inline-block py-1.5 text-sm font-semibold text-blood-deep underline underline-offset-4">Track an existing request</Link>
-            {helpline && (
-              <p className="mt-5 text-sm text-muted">
-                In an emergency, also call{" "}
-                <a className="font-semibold text-ink underline underline-offset-2" href={`tel:${helpline.replace(/\s/g, "")}`}>
-                  {helpline}
-                </a>
-                .
-              </p>
-            )}
+        <section aria-labelledby="home-title" className="relative isolate flex min-h-[78svh] items-center overflow-hidden bg-ink sm:min-h-[640px] lg:min-h-[86vh]">
+          {hero.custom ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={hero.src} alt={hero.alt} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          ) : (
+            <Image src={campusPhoto} alt="GIFT University main campus and gardens in Gujranwala" priority placeholder="blur"
+              fill sizes="100vw" className="-z-20 object-cover" />
+          )}
+          {/* Darkens the photo so white text stays readable on any picture. */}
+          <div className="absolute inset-0 -z-10 bg-[#0d0f14]/60" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0d0f14]/85 via-transparent to-[#0d0f14]/30" aria-hidden="true" />
+
+          <div className="mx-auto w-full max-w-4xl px-5 py-20 text-center text-white sm:py-24">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/75 sm:text-[13px]">GIFT Blood Donors Society · GIFT University, Gujranwala</p>
+            <h1 id="home-title" className="type-display mx-auto max-w-[18ch] text-[clamp(2.4rem,7vw,5rem)] leading-[1.04] tracking-[-0.035em] [text-wrap:balance]">
+              <Headline title={text.hero_title} highlight={text.hero_highlight} />
+            </h1>
+            <p className="mx-auto mt-6 max-w-[38rem] text-[16.5px] leading-relaxed text-white/88 sm:text-[18px]">{text.hero_subtitle}</p>
+            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <Link href="/request" className="btn btn-primary btn-lg">Request blood <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/donate" className="btn btn-lg border-white/50 bg-white/10 text-white backdrop-blur hover:border-white hover:bg-white/20">
+                Register as a donor
+              </Link>
             </div>
-            <figure className="relative overflow-hidden rounded-[24px] bg-[#ead7d7] shadow-[0_16px_55px_#64102024]">
-              {hero.custom ? (
-                <img src={hero.src} alt={hero.alt} fetchPriority="high"
-                  className="aspect-[1.65] w-full object-cover sm:aspect-[1.9] lg:aspect-[1.35]" />
-              ) : (
-                <Image src={campusPhoto} alt="GIFT University main campus and gardens in Gujranwala" priority placeholder="blur"
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  className="aspect-[1.65] w-full object-cover sm:aspect-[1.9] lg:aspect-[1.35]" />
-              )}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
               {ready !== null && (
-                <figcaption className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm sm:text-[13px]">
+                <span className="flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1.5 font-semibold backdrop-blur">
                   <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:hidden" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ok" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-70 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#4ade80]" />
                   </span>
                   <span className="tabular">{ready}</span> donors ready right now
-                </figcaption>
+                </span>
               )}
-            </figure>
+              <Link href="/track" className="py-1.5 font-semibold text-white underline underline-offset-4 hover:text-white/80">Track an existing request</Link>
+            </div>
+            {helpline && (
+              <p className="mt-4 text-sm text-white/75">
+                Emergency? Call{" "}
+                <a className="font-semibold text-white underline underline-offset-2" href={`tel:${helpline.replace(/\s/g, "")}`}>{helpline}</a>
+              </p>
+            )}
           </div>
         </section>
         <section aria-labelledby="donor-network" className="mx-auto grid max-w-6xl gap-8 px-5 py-14 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-14">
@@ -106,6 +105,8 @@ export default async function HomePage() {
           </div>
           <DonorBoard stats={stats} />
         </section>
+
+        <TeamSection heading={text.team_heading} intro={text.team_intro} cards={team} />
 
         <CampGallery stats={stats} />
 
@@ -185,6 +186,19 @@ export default async function HomePage() {
         <div className="mt-16"><DonateBand stats={stats} /></div>
       </main>
       <SiteFooter flush />
+    </>
+  );
+}
+
+/** Headline with the chosen words set on a red block, as on many campaign sites. */
+function Headline({ title, highlight }: { title: string; highlight: string | null }) {
+  const i = highlight ? title.indexOf(highlight) : -1;
+  if (!highlight || i === -1) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, i)}
+      <span className="box-decoration-clone rounded-md bg-blood px-2 text-white">{highlight}</span>
+      {title.slice(i + highlight.length)}
     </>
   );
 }
